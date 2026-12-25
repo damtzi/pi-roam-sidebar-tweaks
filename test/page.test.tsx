@@ -80,7 +80,7 @@ beforeEach(async () => {
 				},
 			],
 			builtIns: ["things", "commands", "preferences"],
-			facets: [{ name: "damitzi.tweaks", facet: tweaks }],
+			facets: [{ name: "damitzi.sidebar-tweaks", facet: tweaks }],
 		},
 		context,
 	);

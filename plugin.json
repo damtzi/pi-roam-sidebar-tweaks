@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "damitzi.tweaks",
-	"version": "0.1.0",
-	"title": "Damitzi's tweaks",
+	"name": "damitzi.sidebar-tweaks",
+	"version": "0.2.0",
+	"title": "Sidebar tweaks",
 	"description": "Projects and Chats headings, Inbox at the top and a sliding sidebar, Command-comma for Settings, and the machine's MCP servers in the mcp.json settings."
 }

@@ -1,4 +1,4 @@
-# Damitzi's tweaks
+# Sidebar tweaks
 
 Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
 
@@ -16,7 +16,7 @@ Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
 On your Pi's **Plugins** page choose **Add plugin** and enter the line below, or run it in a terminal:
 
 ```sh
-pi-roam plugin install git:github.com/damtzi/pi-roam-tweaks
+pi-roam plugin install git:github.com/damtzi/pi-roam-sidebar-tweaks
 ```
 
 Turn it off on the Plugins page at any time.
