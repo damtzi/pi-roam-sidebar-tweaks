@@ -1,0 +1,22 @@
+.label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.badge {
+	min-inline-size: var(--semantic-dimension-size-icon);
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border-radius: 1em;
+	background: var(--semantic-color-background-fill-primary-information);
+	color: var(--semantic-color-text-on-primary-fill);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: center;
+}
+
+/* Pi's icon in the sidebar's foot, while the row is there; a collapsed sidebar has no rows, so it keeps the icon. */
+:root:has([data-tweaks-inbox])
+	[data-coding-rail-foot]:not([data-collapsed] [data-coding-rail-foot])
+	[data-coding-inbox-entry] {
+	display: none;
+}

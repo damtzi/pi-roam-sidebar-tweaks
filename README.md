@@ -1,0 +1,44 @@
+# Damitzi's tweaks
+
+Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
+
+![The sidebar with Inbox, Projects and Chats](docs/screenshot.png)
+
+- **Projects** and **Chats** are headings in the sidebar: the projects first, then the sessions in no project.
+- **Inbox** is a row at the top of the sidebar instead of an icon at the bottom; the collapsed sidebar keeps the icon.
+- The sidebar **slides** open and closed, unless the device asks for less motion.
+- **⌘,** (Ctrl+, elsewhere) opens Global settings. Change the key under Your settings → Keyboard shortcuts.
+- **mcp.json settings** list the servers in This device's `~/.config/pi/mcp.json`: name and program or address only,
+  never keys or other arguments.
+
+## Install
+
+On your Pi's **Plugins** page choose **Add plugin** and enter the line below, or run it in a terminal:
+
+```sh
+pi-roam plugin install git:github.com/damtzi/pi-roam-tweaks
+```
+
+Turn it off on the Plugins page at any time.
+
+## Compatibility
+
+Made on Pi Roam 1.10 and tested on 1.11. The headings, Inbox, the slide and the server list rely on names inside Pi's pages, which are no stable API: were one to change, that part looks as Pi draws it.
+
+## Development
+
+```sh
+npm install --ignore-scripts
+npm run check
+npm test
+```
+
+## Goes well with
+
+- [Ink Meridian](https://github.com/damtzi/pi-roam-ink-meridian): a dark theme with an inset chat panel and Paper Mono
+- [To do](https://github.com/damtzi/pi-roam-todo): a to-do list that starts sessions
+- [Projects](https://github.com/damtzi/pi-roam-projects): a page to manage your projects
+
+## License
+
+[MIT](LICENSE)

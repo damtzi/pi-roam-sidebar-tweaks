@@ -1,0 +1,33 @@
+/* The sidebar's parts while it moves (sidebar-motion.ts); at rest nothing here applies. */
+
+[data-coding-sidebar][data-tweaks-moving][data-tweaks-moving] {
+	/* Pi keeps an open sidebar from getting this narrow. */
+	min-inline-size: 0;
+	position: relative;
+	overflow: clip;
+}
+
+/* The list and the open foot at their open width, whatever the sidebar's is. */
+[data-tweaks-moving="opening"] > * {
+	min-inline-size: var(--tweaks-open-width);
+}
+
+[data-tweaks-moving="closing"] > * {
+	align-self: flex-start;
+	inline-size: var(--tweaks-end-width);
+}
+
+/* Closing, Pi hides the list at once: it stays where it was, over the icons coming in, until it has faded. */
+[data-coding-sidebar][data-tweaks-moving="closing"] > :has([data-coding-rail-scroll]) {
+	position: absolute;
+	inset-block: var(--tweaks-list-top) 3.5rem;
+	inset-inline-start: 0;
+	inline-size: var(--tweaks-open-width);
+	content-visibility: visible;
+	pointer-events: none;
+}
+
+/* What pushed the foot down is out of the flow meanwhile. */
+[data-coding-sidebar][data-tweaks-moving="closing"] > :last-child {
+	margin-block-start: auto;
+}

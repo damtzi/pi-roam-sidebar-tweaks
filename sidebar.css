@@ -1,0 +1,54 @@
+/* The sidebar's tree under two headings: Projects, then Chats (the sessions in no project). Pi draws both in one list,
+ * sessions first, each marked `data-coding-item-of`; this puts them in order and labels the first of each, so Pi's own
+ * folds, menus, pins and Archive stay as they are. Only the list's top level: a project's own sessions follow it.
+ * Without the marks the tree looks as Pi draws it. */
+
+[data-coding-places] > [data-coding-level] > ul {
+	display: flex;
+	flex-direction: column;
+	/* biome-ignore lint/correctness/noUnknownProperty: new CSS; the keyboard follows what is seen where it is known. */
+	reading-flow: flex-visual;
+}
+
+[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] {
+	order: 1;
+}
+
+[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="session"] {
+	order: 2;
+}
+
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]:not([data-coding-item-of="place"] ~ [data-coding-item-of="place"])::before,
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="session"]:not([data-coding-item-of="session"] ~ [data-coding-item-of="session"])::before {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-block-size: var(--semantic-dimension-size-medium);
+	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-weight: var(--semantic-font-weight-ui-emphasis);
+	content: "Projects";
+}
+
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="session"]:not([data-coding-item-of="session"] ~ [data-coding-item-of="session"])::before {
+	content: "Chats";
+}
+
+/* Room between the two groups, and before Archive. */
+[data-coding-places]
+	> [data-coding-level]
+	> ul:has(> [data-coding-item-of="place"])
+	> [data-coding-item-of="session"]:not([data-coding-item-of="session"] ~ [data-coding-item-of="session"]),
+[data-coding-places] [data-coding-archive] {
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+}
