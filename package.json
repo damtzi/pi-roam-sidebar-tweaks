@@ -1,12 +1,12 @@
 {
-	"name": "damitzi-sidebar-tweaks",
-	"version": "0.2.0",
-	"description": "Projects and Chats headings, Inbox at the top and a sliding sidebar, Command-comma for Settings, and the machine's MCP servers in the mcp.json settings.",
+	"name": "damitzi-sidebar-with-a-little-taste",
+	"version": "0.3.0",
+	"description": "Projects and Chats headings, Inbox at the top and a sliding sidebar on Command-B, Command-comma for Settings, and the machine's MCP servers in the mcp.json settings.",
 	"license": "MIT",
 	"author": "Damian Tziamtzis",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/damtzi/pi-roam-sidebar-tweaks.git"
+		"url": "git+https://github.com/damtzi/pi-roam-sidebar-with-a-little-taste.git"
 	},
 	"keywords": [
 		"pi-roam",

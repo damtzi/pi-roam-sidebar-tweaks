@@ -1,4 +1,4 @@
-# Sidebar tweaks
+# Sidebar with a little taste
 
 Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
 
@@ -7,7 +7,8 @@ Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
 - **Projects** and **Chats** are headings in the sidebar: the projects first, then the sessions in no project.
 - **Inbox** is a row at the top of the sidebar instead of an icon at the bottom; the collapsed sidebar keeps the icon.
 - The sidebar **slides** open and closed, unless the device asks for less motion.
-- **⌘,** (Ctrl+, elsewhere) opens Global settings. Change the key under Your settings → Keyboard shortcuts.
+- **⌘B** (Ctrl+B elsewhere) shows and hides the sidebar, also while typing a message.
+- **⌘,** (Ctrl+, elsewhere) opens Global settings. Change either key under Your settings → Keyboard shortcuts.
 - **mcp.json settings** list the servers in This device's `~/.config/pi/mcp.json`: name and program or address only,
   never keys or other arguments.
 
@@ -16,7 +17,7 @@ Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
 On your Pi's **Plugins** page choose **Add plugin** and enter the line below, or run it in a terminal:
 
 ```sh
-pi-roam plugin install git:github.com/damtzi/pi-roam-sidebar-tweaks
+pi-roam plugin install git:github.com/damtzi/pi-roam-sidebar-with-a-little-taste
 ```
 
 Turn it off on the Plugins page at any time.

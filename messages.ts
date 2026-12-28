@@ -5,6 +5,7 @@ import { tweaksPlugin } from "./plugin.ts";
 export const messages = tweaksPlugin.messages({
 	en: {
 		settings: "Settings",
+		toggleSidebar: "Toggle sidebar",
 		servers: "Servers in the machine's file",
 		reading: "Reading the file…",
 		none: "The file lists no servers.",

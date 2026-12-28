@@ -19,6 +19,7 @@ import { tweaksPlugin } from "./plugin.ts";
 import { RailInbox } from "./rail-inbox.tsx";
 import "./sidebar.css";
 import { followSidebar } from "./sidebar-motion.ts";
+import { ToggleSidebar, ToggleSidebarHold } from "./toggle-sidebar.ts";
 
 /** Settings: the Global settings the rail's gear opens (their You group leads to the person's own). */
 export const OpenSettings: Command = {
@@ -31,6 +32,8 @@ export const OpenSettings: Command = {
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
 	command(self, OpenSettings);
+	command(self, ToggleSidebar);
+	pageHold(self, ToggleSidebarHold);
 	pageHold(self, SettingsHold);
 	pageHold(self, McpListHold);
 	pageHold(self, SidebarMotionHold);
