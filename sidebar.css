@@ -1,8 +1,33 @@
-/* The sidebar's tree under two headings: Projects, then Chats (the sessions in no project). Pi draws both in one list,
- * sessions first, each marked `data-coding-item-of`; this puts them in order and labels the first of each, so Pi's own
- * folds, menus, pins and Archive stay as they are. Only the list's top level: a project's own sessions follow it.
- * Without the marks the tree looks as Pi draws it. */
+/* The sidebar's list as sections: a muted name, a line to the edge, what it holds below. A project is a section of its
+ * own; Pinned and Chats get their heading from sections.tsx; Archive is Pi's own fold, dressed alike. Pi's folds,
+ * menus, pins and marks stay as they are, and without its marks the list looks as Pi draws it. */
 
+:root {
+	--tweaks-line: color-mix(in srgb, var(--semantic-color-text-secondary) 22%, transparent);
+	--tweaks-section-gap: var(--semantic-dimension-space-gap-medium);
+}
+
+[data-tweaks-section] {
+	list-style: none;
+}
+
+/* What an open section holds starts where the headings do, in every section alike: Pi's one step in is taken back.
+ * What is deeper (a project in a project) keeps its further steps. */
+[data-coding-places] {
+	--tweaks-row-start: var(--rail-row-start);
+}
+
+[data-coding-archive] > :not(:first-child),
+[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > :not(:first-child) {
+	--rail-row-start: calc(var(--tweaks-row-start) - var(--rail-step, 0px));
+}
+
+/* Archive's chevron, after its line. */
+[data-coding-archive-name] ~ * {
+	order: 2;
+}
+
+/* The projects, then Chats: Pi lists sessions first. Only the list's top level: a project's sessions follow it. */
 [data-coding-places] > [data-coding-level] > ul {
 	display: flex;
 	flex-direction: column;
@@ -14,41 +39,274 @@
 	order: 1;
 }
 
-[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="session"] {
+[data-coding-places] > [data-coding-level] > ul > [data-tweaks-section] {
 	order: 2;
 }
 
+[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="session"] {
+	order: 3;
+}
+
+/* Room above each section but the first. */
+[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] ~ [data-coding-item-of="place"],
+[data-coding-places] > [data-coding-level] > ul:has(> [data-coding-item-of="place"]) > [data-tweaks-section],
+[data-coding-places] [data-coding-archive] {
+	margin-block-start: var(--tweaks-section-gap);
+}
+
+/* Folded projects close up, as a list. */
 [data-coding-places]
 	> [data-coding-level]
 	> ul
-	> [data-coding-item-of="place"]:not([data-coding-item-of="place"] ~ [data-coding-item-of="place"])::before,
-[data-coding-places]
-	> [data-coding-level]
-	> ul
-	> [data-coding-item-of="session"]:not([data-coding-item-of="session"] ~ [data-coding-item-of="session"])::before {
+	> [data-coding-item-of="place"]:has(> :first-child > [data-coding-fold][aria-expanded="false"])
+	+ [data-coding-item-of="place"] {
+	margin-block-start: 0;
+}
+
+/* Pinned's and Chats' heading. */
+[data-tweaks-heading] {
 	display: flex;
 	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
 	box-sizing: border-box;
+	inline-size: 100%;
 	min-block-size: var(--semantic-dimension-size-medium);
+	padding-block: 0;
 	padding-inline: var(--rail-row-start) var(--rail-row-end);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
 	color: var(--semantic-color-text-secondary);
-	font: var(--semantic-typography-ui-tertiary);
-	font-weight: var(--semantic-font-weight-ui-emphasis);
-	content: "Projects";
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	cursor: pointer;
+}
+
+[data-tweaks-heading]:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-halo));
+}
+
+[data-tweaks-line] {
+	flex: 1;
+	min-inline-size: 0.5rem;
+	block-size: 1px;
+	background: var(--tweaks-line);
+}
+
+[data-tweaks-count] {
+	font-variant-numeric: tabular-nums;
+}
+
+[data-tweaks-heading] > svg {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	color: var(--semantic-color-icon-secondary);
+	transition: rotate var(--semantic-transition-movement-disclosure);
+}
+
+[data-tweaks-heading][aria-expanded="false"] > svg {
+	rotate: -90deg;
+}
+
+/* Pi's own Pinned label stays for who hears the page: it names the list. */
+[data-coding-pinned] [data-tweaks-section] + [data-coding-pinned-label] {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	min-block-size: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+/* Folded: only the session on screen stays. */
+[data-tweaks-folded] > [data-coding-item-of="session"]:not(:has([data-coding-row][data-active])),
+[data-tweaks-folded] [data-coding-pinned-item]:not(:has([data-coding-row][data-active])) {
+	display: none;
+}
+
+/* What a section holds reads brighter than its heading. */
+[data-coding-item-of="session"] [data-coding-row]:not([data-active]) [data-coding-row-name],
+[data-coding-pinned-item] [data-coding-row]:not([data-active]) [data-coding-row-name] {
+	color: color-mix(in oklab, var(--semantic-color-text-primary) 85%, var(--semantic-color-text-secondary));
+}
+
+/* A project's row as a heading: its name as long as it is, then the line to where its menu is. The link's own ::after
+ * is Pi's. */
+[data-coding-places] > [data-coding-level] > ul > [data-coding-item-of="place"] > :first-child > [data-coding-row] {
+	justify-self: stretch;
+	gap: var(--semantic-dimension-space-gap-small);
+	color: var(--semantic-color-text-secondary);
 }
 
 [data-coding-places]
 	> [data-coding-level]
 	> ul
-	> [data-coding-item-of="session"]:not([data-coding-item-of="session"] ~ [data-coding-item-of="session"])::before {
-	content: "Chats";
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-row]
+	> :has(> [data-coding-row-name]) {
+	flex: 0 1 auto;
 }
 
-/* Room between the two groups, and before Archive. */
 [data-coding-places]
 	> [data-coding-level]
-	> ul:has(> [data-coding-item-of="place"])
-	> [data-coding-item-of="session"]:not([data-coding-item-of="session"] ~ [data-coding-item-of="session"]),
-[data-coding-places] [data-coding-archive] {
-	margin-block-start: var(--semantic-dimension-space-gap-small);
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-row]::before,
+[data-coding-archive-fold]::before {
+	flex: 1;
+	order: 1;
+	min-inline-size: 0.5rem;
+	block-size: 1px;
+	background: var(--tweaks-line);
+	content: "";
+}
+
+/* Its icon starts where the other headings' names do: a glyph has room of its own at its left (Pi's folder a tenth). */
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold]
+	> :first-child
+	> svg {
+	translate: calc(var(--project-icon-inset, 0.1) * -100%);
+}
+
+/* Its fold is Pi's one button: the icon at the row's start, always, and its chevron at the row's end as the other
+ * headings have it. The button gives its box up so the chevron stands by the row's. */
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> button[data-coding-fold][data-coding-fold] {
+	position: static;
+	z-index: 1;
+}
+
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold]::before,
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold]::after {
+	content: none;
+}
+
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold][data-coding-fold][data-coding-fold]
+	> * {
+	display: inline-flex;
+}
+
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold]
+	> :first-child:not(:only-child)
+	+ * {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: var(--rail-row-end);
+	margin-block: auto;
+}
+
+/* Room to hit it. */
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold]
+	> :first-child:not(:only-child)
+	+ *::after {
+	position: absolute;
+	inset: -6px;
+	content: "";
+}
+
+/* Its menu comes in before the chevron; until then the line runs on over its place. */
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child:has(> [data-coding-fold])
+	> :last-child {
+	margin-inline-end: calc(var(--semantic-dimension-size-icon) + var(--semantic-dimension-space-gap-x-small));
+}
+
+@media (hover: hover) and (width >= 48rem) {
+	[data-coding-places]
+		> [data-coding-level]
+		> ul
+		> [data-coding-item-of="place"]
+		> :first-child:has(> [data-coding-fold]):not(
+			:hover,
+			:has(:focus-visible),
+			[data-popup-open],
+			:has([data-popup-open]),
+			:has([data-coding-access])
+		)
+		> [data-coding-row]::before {
+		margin-inline-end: calc(
+			(var(--semantic-dimension-size-small) + var(--semantic-dimension-size-icon)) /
+			-2 -
+			var(--semantic-dimension-space-control-gap-large) -
+			var(--semantic-dimension-space-gap-x-small) +
+			var(--semantic-dimension-space-gap-small)
+		);
+	}
+}
+
+/* Archive: its name first, no icon, its chevron last. */
+[data-coding-archive-fold][data-coding-archive-fold] {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+[data-coding-archive-fold] > :has(+ [data-coding-archive-name]) {
+	display: none;
+}
+
+/* "Archived", what it holds, as the other names are; who hears the page still gets Pi's word. */
+[data-coding-archive-name][data-coding-archive-name] {
+	overflow: visible;
+	font-size: 0;
+}
+
+[data-coding-archive-name]::after {
+	font: var(--semantic-typography-ui-secondary);
+	content: "Archived" / "";
+}
+
+/* A phone's drawer is larger: every heading as Pi draws a project's name there, the chevrons in one column. */
+@media (width < 48rem) {
+	[data-tweaks-heading],
+	[data-coding-archive-name][data-coding-archive-name]::after {
+		font: var(--semantic-typography-ui-primary);
+	}
+
+	/* biome-ignore lint/style/noDescendingSpecificity: Archive's, no project's: the two never meet. */
+	[data-coding-archive-fold][data-coding-archive-fold] > :last-child {
+		margin-inline-end: 0;
+	}
 }

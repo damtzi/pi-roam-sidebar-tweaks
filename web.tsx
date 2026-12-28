@@ -1,5 +1,5 @@
 // The plugin's page side: Settings on mod+, the MCP servers' list, Inbox at the sidebar's top,
-// and its tree under Projects and Chats.
+// and its list as sections that fold.
 
 import { defineFacet, PI_WORKSPACE, Translations } from "@earendil-works/pi-roam/v1";
 import {
@@ -17,6 +17,7 @@ import { McpListHold } from "./mcp-list.tsx";
 import { messages } from "./messages.ts";
 import { tweaksPlugin } from "./plugin.ts";
 import { RailInbox } from "./rail-inbox.tsx";
+import { SectionsHold } from "./sections.tsx";
 import "./sidebar.css";
 import { followSidebar } from "./sidebar-motion.ts";
 import { ToggleSidebar, ToggleSidebarHold } from "./toggle-sidebar.ts";
@@ -36,6 +37,7 @@ export default defineFacet((_host, self) => {
 	pageHold(self, ToggleSidebarHold);
 	pageHold(self, SettingsHold);
 	pageHold(self, McpListHold);
+	pageHold(self, SectionsHold);
 	pageHold(self, SidebarMotionHold);
 	// Below damitzi.todo's To do (0), above Pi's Search (2).
 	self.contribute(CodingRailSections, [

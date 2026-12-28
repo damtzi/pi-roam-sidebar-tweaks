@@ -2,9 +2,11 @@
 
 Small changes to the sidebar and settings of [Pi Roam](https://pi.dev).
 
-![The sidebar with Inbox, Projects and Chats](docs/screenshot.png)
+![The sidebar with Pinned, the projects, Chats and Archived as sections](docs/screenshot.png)
 
-- **Projects** and **Chats** are headings in the sidebar: the projects first, then the sessions in no project.
+- The sidebar is a list of **sections**, each a name and a line: Pinned, every project, Chats (the sessions in no
+  project) and Archived. All of them fold, and stay as you left them.
+  With [Projects](https://github.com/damtzi/pi-roam-projects) each project can have its own icon.
 - **Inbox** is a row at the top of the sidebar instead of an icon at the bottom; the collapsed sidebar keeps the icon.
 - The sidebar **slides** open and closed, unless the device asks for less motion.
 - **⌘B** (Ctrl+B elsewhere) shows and hides the sidebar, also while typing a message.
@@ -38,7 +40,7 @@ npm test
 
 - [Ink Meridian](https://github.com/damtzi/pi-roam-ink-meridian): a dark theme with an inset chat panel and Paper Mono
 - [To do](https://github.com/damtzi/pi-roam-todo): a to-do list that starts sessions
-- [Projects](https://github.com/damtzi/pi-roam-projects): a page to manage your projects
+- [Projects](https://github.com/damtzi/pi-roam-projects): a page to manage your projects, with icons of your own
 
 ## License
 

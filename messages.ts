@@ -13,6 +13,8 @@ export const messages = tweaksPlugin.messages({
 		unreadable: 'The file can\'t be read as JSON with an "mcpServers" object.',
 		off: "Off",
 		inbox: "Inbox",
+		chats: "Chats",
+		pinned: "Pinned",
 		inboxCount: (count: string) => `Inbox, ${count} waiting`,
 	},
 });
