@@ -1,0 +1,126 @@
+/* The sign of a working agent, holding still: Pi draws its leading dot larger, so the whole sign leans left and
+ * right as that dot goes round. Here six equal dots stay where they are and only their light moves, clockwise, in Pi's
+ * colours and time. The
+ * class is Pi's (rows/working-mark.module.css): were it to go, the mark would look as Pi draws it. */
+
+@property --tweaks-dot-1 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --tweaks-dot-2 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --tweaks-dot-3 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --tweaks-dot-4 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --tweaks-dot-5 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+@property --tweaks-dot-6 {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
+}
+
+[class*="working_mark_mark"][data-working][data-working][data-working][data-working][data-working] {
+	--dot: calc(var(--semantic-dimension-size-x-small) * 0.095);
+	--head: var(--primitive-color-coral-red-400);
+	--tail: var(--primitive-color-cerulian-blue-400);
+	--end: var(--primitive-color-cream-yellow-400);
+
+	background:
+		radial-gradient(circle at 31% 23%, var(--tweaks-dot-1) var(--dot), transparent calc(var(--dot) * 1.25)),
+		radial-gradient(circle at 65% 23%, var(--tweaks-dot-2) var(--dot), transparent calc(var(--dot) * 1.25)),
+		radial-gradient(circle at 65% 50%, var(--tweaks-dot-3) var(--dot), transparent calc(var(--dot) * 1.25)),
+		radial-gradient(circle at 65% 77%, var(--tweaks-dot-4) var(--dot), transparent calc(var(--dot) * 1.25)),
+		radial-gradient(circle at 31% 77%, var(--tweaks-dot-5) var(--dot), transparent calc(var(--dot) * 1.25)),
+		radial-gradient(circle at 31% 50%, var(--tweaks-dot-6) var(--dot), transparent calc(var(--dot) * 1.25));
+	animation: tweaks-comet 800ms linear infinite;
+}
+
+@keyframes tweaks-comet {
+	0%,
+	100% {
+		--tweaks-dot-1: var(--head);
+		--tweaks-dot-2: color-mix(in srgb, var(--end) 22%, transparent);
+		--tweaks-dot-3: color-mix(in srgb, var(--end) 30%, transparent);
+		--tweaks-dot-4: color-mix(in srgb, var(--end) 45%, transparent);
+		--tweaks-dot-5: color-mix(in srgb, var(--tail) 50%, transparent);
+		--tweaks-dot-6: color-mix(in srgb, var(--tail) 80%, transparent);
+	}
+
+	16.67% {
+		--tweaks-dot-1: color-mix(in srgb, var(--tail) 80%, transparent);
+		--tweaks-dot-2: var(--head);
+		--tweaks-dot-3: color-mix(in srgb, var(--end) 22%, transparent);
+		--tweaks-dot-4: color-mix(in srgb, var(--end) 30%, transparent);
+		--tweaks-dot-5: color-mix(in srgb, var(--end) 45%, transparent);
+		--tweaks-dot-6: color-mix(in srgb, var(--tail) 50%, transparent);
+	}
+
+	33.33% {
+		--tweaks-dot-1: color-mix(in srgb, var(--tail) 50%, transparent);
+		--tweaks-dot-2: color-mix(in srgb, var(--tail) 80%, transparent);
+		--tweaks-dot-3: var(--head);
+		--tweaks-dot-4: color-mix(in srgb, var(--end) 22%, transparent);
+		--tweaks-dot-5: color-mix(in srgb, var(--end) 30%, transparent);
+		--tweaks-dot-6: color-mix(in srgb, var(--end) 45%, transparent);
+	}
+
+	50.0% {
+		--tweaks-dot-1: color-mix(in srgb, var(--end) 45%, transparent);
+		--tweaks-dot-2: color-mix(in srgb, var(--tail) 50%, transparent);
+		--tweaks-dot-3: color-mix(in srgb, var(--tail) 80%, transparent);
+		--tweaks-dot-4: var(--head);
+		--tweaks-dot-5: color-mix(in srgb, var(--end) 22%, transparent);
+		--tweaks-dot-6: color-mix(in srgb, var(--end) 30%, transparent);
+	}
+
+	66.67% {
+		--tweaks-dot-1: color-mix(in srgb, var(--end) 30%, transparent);
+		--tweaks-dot-2: color-mix(in srgb, var(--end) 45%, transparent);
+		--tweaks-dot-3: color-mix(in srgb, var(--tail) 50%, transparent);
+		--tweaks-dot-4: color-mix(in srgb, var(--tail) 80%, transparent);
+		--tweaks-dot-5: var(--head);
+		--tweaks-dot-6: color-mix(in srgb, var(--end) 22%, transparent);
+	}
+
+	83.33% {
+		--tweaks-dot-1: color-mix(in srgb, var(--end) 22%, transparent);
+		--tweaks-dot-2: color-mix(in srgb, var(--end) 30%, transparent);
+		--tweaks-dot-3: color-mix(in srgb, var(--end) 45%, transparent);
+		--tweaks-dot-4: color-mix(in srgb, var(--tail) 50%, transparent);
+		--tweaks-dot-5: color-mix(in srgb, var(--tail) 80%, transparent);
+		--tweaks-dot-6: var(--head);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[class*="working_mark_mark"][data-working][data-working][data-working][data-working][data-working] {
+		--tweaks-dot-1: var(--tail);
+		--tweaks-dot-2: var(--tail);
+		--tweaks-dot-3: var(--tail);
+		--tweaks-dot-4: var(--tail);
+		--tweaks-dot-5: var(--tail);
+		--tweaks-dot-6: var(--tail);
+
+		animation: none;
+	}
+}

@@ -19,6 +19,7 @@ import { tweaksPlugin } from "./plugin.ts";
 import { RailInbox } from "./rail-inbox.tsx";
 import { SectionsHold } from "./sections.tsx";
 import "./sidebar.css";
+import "./working-mark.css";
 import { followSidebar } from "./sidebar-motion.ts";
 import { ToggleSidebar, ToggleSidebarHold } from "./toggle-sidebar.ts";
 

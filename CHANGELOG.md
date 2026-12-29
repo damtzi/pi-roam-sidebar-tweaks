@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.0]
+
+- The sign of a working agent holds still: only its light goes round.
+- One gap everywhere in a heading: icon, name, line, chevron.
+
 ## [0.4.0]
 
 - The sidebar is a list of sections, each a name and a line: Pinned, every project, Chats and Archived. A project's

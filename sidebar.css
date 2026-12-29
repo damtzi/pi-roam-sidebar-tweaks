@@ -4,6 +4,8 @@
 
 :root {
 	--tweaks-line: color-mix(in srgb, var(--semantic-color-text-secondary) 22%, transparent);
+	/* What a chevron's glyph leaves free at its sides: a line runs into it, to end one gap from what is seen. */
+	--tweaks-chevron-room: calc(var(--semantic-dimension-size-icon) / 4);
 	--tweaks-section-gap: var(--semantic-dimension-space-gap-medium);
 }
 
@@ -94,6 +96,11 @@
 	background: var(--tweaks-line);
 }
 
+[data-tweaks-line]:has(+ svg),
+[data-coding-archive-fold]::before {
+	margin-inline-end: calc(-1 * var(--tweaks-chevron-room));
+}
+
 [data-tweaks-count] {
 	font-variant-numeric: tabular-nums;
 }
@@ -166,7 +173,27 @@
 	content: "";
 }
 
-/* Its icon starts where the other headings' names do: a glyph has room of its own at its left (Pi's folder a tenth). */
+/* Its icon starts where the other headings' names do, and its name stands one gap after it, as the line does after the
+ * name and the chevron after the line. A glyph has room of its own at both sides (Pi's folder a tenth): taken off. */
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child:has(> [data-coding-fold]) {
+	grid-template-columns: max-content minmax(0, 1fr) fit-content(40%);
+	column-gap: var(--semantic-dimension-space-gap-small);
+}
+
+[data-coding-places]
+	> [data-coding-level]
+	> ul
+	> [data-coding-item-of="place"]
+	> :first-child
+	> [data-coding-fold]
+	> :first-child {
+	inline-size: auto;
+}
+
 [data-coding-places]
 	> [data-coding-level]
 	> ul
@@ -175,7 +202,10 @@
 	> [data-coding-fold]
 	> :first-child
 	> svg {
-	translate: calc(var(--project-icon-inset, 0.1) * -100%);
+	flex: none;
+	inline-size: var(--semantic-dimension-size-icon);
+	margin-inline-start: calc(var(--project-icon-inset, 0.1) * -1 * var(--semantic-dimension-size-icon));
+	margin-inline-end: calc(var(--project-icon-inset-end, 0.1) * -1 * var(--semantic-dimension-size-icon));
 }
 
 /* Its fold is Pi's one button: the icon at the row's start, always, and its chevron at the row's end as the other
@@ -188,6 +218,8 @@
 	> button[data-coding-fold][data-coding-fold] {
 	position: static;
 	z-index: 1;
+	justify-self: start;
+	inline-size: auto;
 }
 
 [data-coding-places]
@@ -269,9 +301,8 @@
 		margin-inline-end: calc(
 			(var(--semantic-dimension-size-small) + var(--semantic-dimension-size-icon)) /
 			-2 -
-			var(--semantic-dimension-space-control-gap-large) -
-			var(--semantic-dimension-space-gap-x-small) +
-			var(--semantic-dimension-space-gap-small)
+			var(--semantic-dimension-space-gap-x-small) -
+			var(--tweaks-chevron-room)
 		);
 	}
 }
